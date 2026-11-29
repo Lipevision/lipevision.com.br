@@ -234,6 +234,37 @@ function collectFormData() {
 }
 
 // ══════════════════════════════════════════════════════════════════════════
+// CARREGAR ASSINATURA OFICIAL
+// ══════════════════════════════════════════════════════════════════════════
+
+async function carregarAssinaturaSanderson() {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    
+    img.onload = function() {
+      // Converter imagem para base64
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      
+      const dataURL = canvas.toDataURL('image/png');
+      resolve(dataURL);
+    };
+    
+    img.onerror = function() {
+      console.error('Erro ao carregar assinatura');
+      reject(new Error('Falha ao carregar assinatura oficial'));
+    };
+    
+    // Caminho para a assinatura oficial
+    img.src = 'assets/images/assinatura_sanderson_felipe_transparente.png';
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════════════
 // GERAR PDF COM JSPDF
 // ══════════════════════════════════════════════════════════════════════════
 
@@ -695,11 +726,40 @@ async function gerarPDF(dados) {
   
   // LIPE.VISION (Contratada) - LADO ESQUERDO
   
-  // Assinatura cursiva ACIMA da linha
-  doc.setFont('times', 'italic');  // Fonte cursiva elegante
-  doc.setFontSize(18);
-  doc.setTextColor(...COR_BLACK);
-  doc.text(dados.contratadaNome, col1, y + 18);
+  // Assinatura oficial PNG ACIMA da linha
+  try {
+    // Carregar imagem da assinatura oficial
+    const assinaturaImg = await carregarAssinaturaSanderson();
+    
+    if (assinaturaImg) {
+      // Dimensões da assinatura (proporcional e elegante)
+      const assinaturaLargura = 45;
+      const assinaturaAltura = 15;
+      
+      // Centralizar a assinatura na coluna
+      const assinaturaX = col1 + (larguraColuna - assinaturaLargura) / 2;
+      const assinaturaY = y + 5;
+      
+      // Inserir imagem PNG da assinatura
+      doc.addImage(
+        assinaturaImg,
+        'PNG',
+        assinaturaX,
+        assinaturaY,
+        assinaturaLargura,
+        assinaturaAltura,
+        undefined,
+        'FAST'
+      );
+    }
+  } catch (error) {
+    console.warn('Não foi possível carregar a assinatura oficial:', error);
+    // Fallback: usar texto cursivo
+    doc.setFont('times', 'italic');
+    doc.setFontSize(18);
+    doc.setTextColor(...COR_BLACK);
+    doc.text(dados.contratadaNome, col1, y + 18);
+  }
   
   // Linha de assinatura
   doc.setDrawColor(...COR_LT);

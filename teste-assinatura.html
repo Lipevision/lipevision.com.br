@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste Assinatura — LIPE.VISION</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      color: #0a0a0a;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+    
+    .info {
+      background: #e3f2fd;
+      border-left: 4px solid #2196F3;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      border-radius: 4px;
+    }
+    
+    .signature-preview {
+      margin: 2rem 0;
+      padding: 2rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    
+    .signature-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .signature-box {
+      flex: 1;
+      text-align: center;
+    }
+    
+    .signature-box h3 {
+      font-size: 0.9rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+    
+    .signature-image {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+    }
+    
+    .signature-image img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    
+    .signature-line {
+      width: 100%;
+      height: 1px;
+      background: #333;
+      margin: 1rem 0;
+    }
+    
+    .signature-name {
+      font-weight: 600;
+      color: #0a0a0a;
+      margin-top: 0.5rem;
+    }
+    
+    .signature-role {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 0.25rem;
+    }
+    
+    .status {
+      margin: 2rem 0;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .status.loading {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+    
+    button {
+      background: #c9a55a;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+    
+    button:hover {
+      background: #b08f4a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(201, 165, 90, 0.3);
+    }
+    
+    .tech-info {
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .tech-info h4 {
+      color: #0a0a0a;
+      margin-bottom: 0.5rem;
+    }
+    
+    .tech-info pre {
+      background: white;
+      padding: 1rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🖊️ Teste da Assinatura Oficial</h1>
+    
+    <div class="info">
+      <strong>Sistema de Contratos LIPE.VISION</strong><br>
+      Este teste verifica se a assinatura PNG está sendo carregada corretamente e como ela aparecerá nos contratos em PDF.
+    </div>
+    
+    <div id="statusBox" class="status loading">
+      ⏳ Carregando assinatura oficial...
+    </div>
+    
+    <div class="signature-preview">
+      <h2 style="text-align: center; margin-bottom: 2rem; color: #c9a55a;">ASSINATURAS</h2>
+      
+      <div class="signature-container">
+        <!-- LIPE.VISION -->
+        <div class="signature-box">
+          <h3>Contratada</h3>
+          <div class="signature-image" id="signatureContainer">
+            <!-- Assinatura será inserida aqui -->
+          </div>
+          <div class="signature-line"></div>
+          <div class="signature-name">SANDERSON FELIPE DA SILVA FERREIRA MATOS</div>
+          <div class="signature-role">LIPE.VISION</div>
+          <div class="signature-role">Fotografia Profissional</div>
+        </div>
+        
+        <!-- Cliente (exemplo) -->
+        <div class="signature-box">
+          <h3>Contratante</h3>
+          <div class="signature-image">
+            <span style="font-family: 'Times New Roman', serif; font-size: 2rem; font-style: italic; color: #333;">Maria Silva</span>
+          </div>
+          <div class="signature-line"></div>
+          <div class="signature-name">MARIA SILVA SANTOS</div>
+          <div class="signature-role">CPF: 000.000.000-00</div>
+          <div class="signature-role">Contratante</div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+      <button onclick="testarNovamente()">🔄 Recarregar Assinatura</button>
+    </div>
+    
+    <div class="tech-info">
+      <h4>📊 Informações Técnicas</h4>
+      <div id="techDetails">Carregando...</div>
+    </div>
+  </div>
+
+  <script>
+    // Variável para armazenar os detalhes da imagem
+    let imageDetails = {};
+
+    // Função para carregar e exibir a assinatura
+    function carregarAssinatura() {
+      const statusBox = document.getElementById('statusBox');
+      const container = document.getElementById('signatureContainer');
+      const techDetails = document.getElementById('techDetails');
+      
+      statusBox.className = 'status loading';
+      statusBox.textContent = '⏳ Carregando assinatura oficial...';
+      
+      const img = new Image();
+      
+      img.onload = function() {
+        // Sucesso
+        statusBox.className = 'status success';
+        statusBox.textContent = '✅ Assinatura carregada com sucesso!';
+        
+        // Exibir imagem
+        container.innerHTML = '';
+        const displayImg = document.createElement('img');
+        displayImg.src = img.src;
+        displayImg.alt = 'Assinatura Sanderson Felipe';
+        displayImg.style.maxHeight = '100%';
+        container.appendChild(displayImg);
+        
+        // Informações técnicas
+        imageDetails = {
+          largura: img.naturalWidth,
+          altura: img.naturalHeight,
+          proporcao: (img.naturalWidth / img.naturalHeight).toFixed(2),
+          formato: 'PNG',
+          transparencia: 'Sim',
+          caminho: 'assets/images/assinatura_sanderson_felipe_transparente.png'
+        };
+        
+        techDetails.innerHTML = `
+          <strong>Arquivo:</strong> assinatura_sanderson_felipe_transparente.png<br>
+          <strong>Dimensões originais:</strong> ${imageDetails.largura} x ${imageDetails.altura} pixels<br>
+          <strong>Proporção:</strong> ${imageDetails.proporcao}:1<br>
+          <strong>Formato:</strong> ${imageDetails.formato}<br>
+          <strong>Fundo transparente:</strong> ${imageDetails.transparencia}<br>
+          <strong>Dimensões no PDF:</strong> 45mm x 15mm (proporcional)<br>
+          <strong>Status:</strong> <span style="color: #155724;">✓ Pronta para uso nos contratos</span>
+        `;
+      };
+      
+      img.onerror = function() {
+        // Erro
+        statusBox.className = 'status error';
+        statusBox.textContent = '❌ Erro ao carregar a assinatura. Verifique se o arquivo existe em assets/images/';
+        
+        container.innerHTML = '<div style="color: #721c24; font-size: 0.9rem;">Falha ao carregar imagem</div>';
+        
+        techDetails.innerHTML = `
+          <strong style="color: #721c24;">ERRO:</strong> Não foi possível carregar a imagem.<br>
+          <strong>Caminho esperado:</strong> assets/images/assinatura_sanderson_felipe_transparente.png<br>
+          <strong>Ação necessária:</strong> Verifique se o arquivo PNG está na pasta correta.
+        `;
+      };
+      
+      // Carregar imagem
+      img.src = 'assets/images/assinatura_sanderson_felipe_transparente.png';
+    }
+    
+    // Função para testar novamente
+    function testarNovamente() {
+      carregarAssinatura();
+    }
+    
+    // Carregar ao abrir a página
+    window.addEventListener('DOMContentLoaded', carregarAssinatura);
+  </script>
+</body>
+</html>
