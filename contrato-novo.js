@@ -733,12 +733,16 @@ async function gerarPDF(dados) {
     
     if (assinaturaImg) {
       // Dimensões da assinatura (proporcional e elegante)
-      const assinaturaLargura = 45;
-      const assinaturaAltura = 15;
+      // Ajustado para ficar perfeito acima da linha
+      const assinaturaLargura = 50;  // Largura ajustada
+      const assinaturaAltura = 12;   // Altura proporcional
       
       // Centralizar a assinatura na coluna
       const assinaturaX = col1 + (larguraColuna - assinaturaLargura) / 2;
-      const assinaturaY = y + 5;
+      
+      // Posicionamento: imediatamente acima da linha (y + 24)
+      // Colocar a base da assinatura próxima à linha
+      const assinaturaY = y + 24 - assinaturaAltura - 1; // 1mm de margem da linha
       
       // Inserir imagem PNG da assinatura
       doc.addImage(
